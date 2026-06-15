@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "SBS Live Stream Proxy",
+  "version": "2.0.0",
+  "description": "Captures SBS live stream and relays to local proxy server",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.sbs.com.au/*",
+    "https://*.sbs.com.au/*",
+    "https://*.akamaized.net/*",
+    "https://pubads.g.doubleclick.net/*",
+    "http://localhost:3000/*",
+    "https://watch.jpthub.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.sbs.com.au/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SBS Proxy",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 400px;
+      padding: 15px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #1a1a2e;
+      color: #e0e0e0;
+    }
+    h2 {
+      margin: 0 0 15px 0;
+      color: #00d4ff;
+      font-size: 16px;
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 15px;
+      padding: 10px;
+      background: #16213e;
+      border-radius: 8px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff4444;
+    }
+    .dot.connected {
+      background: #00ff88;
+    }
+    .section {
+      background: #0f3460;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .section h3 {
+      font-size: 12px;
+      color: #888;
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+    }
+    .stream-info {
+      font-size: 11px;
+      word-break: break-all;
+      display: none;
+    }
+    .stream-info.visible {
+      display: block;
+    }
+    .stream-info .label {
+      color: #888;
+    }
+    .stream-info .value {
+      color: #00d4ff;
+    }
+    textarea {
+      width: 100%;
+      height: 60px;
+      background: #16213e;
+      color: #e0e0e0;
+      border: 1px solid #333;
+      border-radius: 6px;
+      padding: 8px;
+      font-size: 11px;
+      font-family: monospace;
+      resize: none;
+      margin-bottom: 8px;
+    }
+    textarea::placeholder {
+      color: #555;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #00d4ff;
+      color: #1a1a2e;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    button:hover {
+      background: #00b8d4;
+    }
+    button.secondary {
+      background: #333;
+      color: #fff;
+    }
+    button.secondary:hover {
+      background: #444;
+    }
+    .info {
+      font-size: 11px;
+      color: #666;
+      margin-top: 5px;
+    }
+    .error {
+      color: #ff4444;
+      font-size: 11px;
+      margin-top: 5px;
+      display: none;
+    }
+    .success {
+      color: #00ff88;
+      font-size: 11px;
+      margin-top: 5px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h2>SBS Live Stream Proxy</h2>
+
+  <div class="status">
+    <div class="dot" id="statusDot"></div>
+    <span id="statusText">Checking server...</span>
+  </div>
+
+  <div class="section" id="streamSection">
+    <h3>Current Stream</h3>
+    <div class="stream-info" id="streamInfo">
+      <div><span class="label">Type: </span><span class="value" id="streamType">-</span></div>
+      <div style="margin-top:4px"><span class="label">ID: </span><span class="value" id="streamId">-</span></div>
+      <div style="margin-top:4px"><span class="label">Manifest: </span><span class="value" id="manifestUrl">-</span></div>
+    </div>
+    <div id="noStream" style="color: #888; font-size: 12px;">No stream captured yet</div>
+  </div>
+
+  <div class="section">
+    <h3>Manual Stream URL</h3>
+    <textarea id="manualUrl" placeholder="Paste HLS manifest URL here...&#10;e.g. https://sbs-live-prod-01.akamaized.net/Content/HLS_AES_TS/Live/geo/channel(sbs)/master.m3u8?hdnea=..."></textarea>
+    <button id="submitManual">Send to Player</button>
+    <div class="error" id="manualError"></div>
+    <div class="success" id="manualSuccess">Sent to server!</div>
+    <div class="info">Paste the m3u8 URL from browser DevTools (Network tab)</div>
+  </div>
+
+  <button id="openPlayer" class="secondary">Open Player</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>
